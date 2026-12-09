@@ -5,8 +5,8 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: opt-inkling
-- Model: thinkingmachines/Inkling-2-Mini
+- Track: opt-nemotron
+- Model: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
 - Category (optimization tracks): weight-sync
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
 - Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
