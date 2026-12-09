@@ -5,6 +5,7 @@ draws only the rank's slice the same way, or the whole model where the lazy path
 from __future__ import annotations
 
 import logging
+import os
 from collections import Counter
 from functools import partial
 
@@ -91,6 +92,16 @@ def _meta_shell(
     return shell
 
 
+def meta_shell_build_only_reads(model_name_or_path: str, config, trust_remote_code: bool, model_kwargs) -> bool:
+    """Whether building the meta shell only reads files, so every rank may build it at once: a local checkpoint, no
+    remote code to copy into the modules cache and no hub kernels to fetch. Each input is the same on every rank."""
+    return (
+        os.path.isdir(model_name_or_path)
+        and not (trust_remote_code and getattr(config, "auto_map", None))
+        and not model_kwargs.get("use_kernels")
+    )
+
+
 def load_ep_model_lazy(
     model_name_or_path: str,
     ep_config: EPConfig,
@@ -125,6 +136,7 @@ def load_ep_model_lazy(
             frozen_quantized_experts=frozen_quantized_experts,
             **model_kwargs,
         ),
+        concurrent_meta_init=meta_shell_build_only_reads(model_name_or_path, config, trust_remote_code, model_kwargs),
     )
     # Before the absent-module sweep, which would otherwise re-initialize the whole model first.
     _check_fused_experts_mapped(base)

@@ -11,6 +11,7 @@ from halo.model_loading.lazy_safetensors.meta_shell import (
     _instantiate_from_config_on_meta,
     instantiate_on_meta,
 )
+from halo.model_loading.parallel.ep import meta_shell_build_only_reads
 from halo.model_loading.parallel.lazy_plan import lazy_load_prologue
 from tests.common.models import TINY_GPTOSS_CONFIG
 
@@ -273,6 +274,26 @@ def test_the_remote_modeling_class_comes_from_the_runs_revision(monkeypatch, con
     assert resolved is GptOssForCausalLM
     assert fetched["repo"] == "org/remote-moe"
     assert fetched.get("revision") == PINNED_COMMIT, f"modeling file fetched off the run's revision: {fetched}"
+
+
+@pytest.mark.parametrize(
+    ("local", "trust_remote_code", "auto_map", "model_kwargs", "concurrent"),
+    [
+        (True, False, None, {}, True),
+        (True, True, None, {}, True),
+        (True, False, {"AutoModelForCausalLM": "modeling.Model"}, {}, True),
+        (True, True, {"AutoModelForCausalLM": "modeling.Model"}, {}, False),
+        (True, False, None, {"use_kernels": True}, False),
+        (False, False, None, {}, False),
+    ],
+)
+def test_only_a_read_only_shell_build_skips_the_main_rank_first_order(
+    tmp_path, config, local, trust_remote_code, auto_map, model_kwargs, concurrent
+):
+    """Remote code copies modules into the cache, hub kernels and a hub id download: those builds keep rank 0 first."""
+    config.auto_map = auto_map
+    path = str(tmp_path) if local else "org/not-a-local-dir"
+    assert meta_shell_build_only_reads(path, config, trust_remote_code, model_kwargs) is concurrent
 
 
 if __name__ == "__main__":

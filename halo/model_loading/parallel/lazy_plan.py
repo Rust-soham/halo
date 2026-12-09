@@ -6,6 +6,7 @@ from __future__ import annotations
 import logging
 import re
 from collections.abc import Callable, Iterable
+from contextlib import nullcontext
 from dataclasses import dataclass
 from enum import Enum, auto
 
@@ -268,9 +269,12 @@ def lazy_load_prologue(
     dtype,
     meta_init_phase: str,
     build_meta_shell: Callable[[bool], nn.Module],
+    concurrent_meta_init: bool = False,
 ) -> LazyLoadPlan:
     """COLLECTIVE-EQUIVALENT (``meta_init_phase`` is a store rendezvous): what the lazy loaders need before the first
-    rank-local read. ``build_meta_shell`` receives whether the index names shard files this filesystem lacks."""
+    rank-local read. ``build_meta_shell`` receives whether the index names shard files this filesystem lacks.
+    ``concurrent_meta_init`` builds the shell on every rank at once instead of the main rank first; pass it only when
+    the build writes nothing (a local checkpoint, no remote code to cache), with the same value on every rank."""
     rank = get_global_rank()
     dtype = resolve_load_dtype(dtype, config)
     if ep_config is not None and ep_config.num_experts is None:
@@ -290,7 +294,7 @@ def lazy_load_prologue(
     logger.info(f"[Rank {rank}] {len(weight_map)} keys, {len(shard_files)} shards, format={expert_layout.name}")
 
     logger.info(f"[Rank {rank}] Instantiating model on meta device...")
-    with fs_aware_main_first(meta_init_phase):
+    with nullcontext() if concurrent_meta_init else fs_aware_main_first(meta_init_phase):
         try:
             model = build_meta_shell(bool(missing_shard_files))
         except MetaShellBuildError as e:
