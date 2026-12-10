@@ -69,6 +69,7 @@ def _shell_signature(model: PreTrainedModel, disk_keys: list[str]) -> dict:
         "state_dict": sorted(model.state_dict()),
         "tied": [(a, b) for i, (a, pa) in enumerate(params) for b, pb in params[i + 1 :] if pa is pb],
         "config": model.config.to_dict(),
+        "name_or_path": (model.config.name_or_path, model.name_or_path),
         "generation_config": model.generation_config.to_dict() if model.generation_config is not None else None,
         "training": model.training,
         "use_kernels": model._use_kernels,
@@ -82,7 +83,11 @@ def _shell_signature(model: PreTrainedModel, disk_keys: list[str]) -> dict:
 def _build_both(family: TinyFamily, path: str) -> tuple[PreTrainedModel, PreTrainedModel]:
     def build() -> PreTrainedModel:
         config = AutoConfig.from_pretrained(path)
-        return instantiate_on_meta(path, family.load_class, config, dtype=torch.bfloat16, trust_remote_code=False)
+        # A config that names no checkpoint, as a text sub-config or a built one does: the shell must name it anyway.
+        config.name_or_path = ""
+        model = instantiate_on_meta(path, family.load_class, config, dtype=torch.bfloat16, trust_remote_code=False)
+        assert model.config is not config and config.name_or_path == "", "the shell took the caller's config"
+        return model
 
     with patch.object(meta_shell, "_find_config_build_weights", return_value=None):
         reference = build()

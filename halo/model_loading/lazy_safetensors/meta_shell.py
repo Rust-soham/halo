@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import logging
 import os
 import traceback
@@ -215,7 +216,13 @@ def _build_shell_like_from_pretrained(
     """``from_pretrained(device_map="meta")``'s shell without its per-key load pass, which costs seconds on a MoE of
     thousands of expert keys and contends across ranks: persistent buffers on meta for the load to fill, the load's
     conversion record, its fresh trainable parameters, its tie, no kernels and eval mode."""
-    model = _instantiate_from_config_on_meta(model_class, config, dtype, trust_remote_code, **model_kwargs)
+    # Built from a copy, as from_pretrained builds, so the caller's config stays as declared.
+    model = _instantiate_from_config_on_meta(
+        model_class, copy.deepcopy(config), dtype, trust_remote_code, **model_kwargs
+    )
+    # Named on the level the model holds, which an auto class may take from below the root: an external table reads
+    # its directory from it.
+    model.config.name_or_path = model.name_or_path = model_name_or_path
     _restore_checkpoint_generation_config(model, model_name_or_path, model_kwargs.get("revision"))
     for module in model.modules():
         for name, buffer in module._buffers.items():
