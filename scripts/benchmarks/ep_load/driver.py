@@ -33,6 +33,8 @@ def main() -> None:
     if not halo.__file__.startswith(os.environ["HALO_SRC"] + "/"):
         raise RuntimeError(f"imported the wrong Halo: {halo.__file__}")
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    # Halo's package logger sits above INFO by default, and the load time is an INFO line.
+    logging.getLogger("halo").setLevel(logging.INFO)
     rank = int(os.environ["RANK"])
     torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
     dist.init_process_group("nccl")
