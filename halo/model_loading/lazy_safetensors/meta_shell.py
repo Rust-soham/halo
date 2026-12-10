@@ -10,14 +10,20 @@ import torch
 import torch.nn as nn
 from accelerate import init_empty_weights
 from transformers import PreTrainedModel
+from transformers.conversion_mapping import get_model_conversion_mapping
+from transformers.core_model_loading import WeightConverter, WeightRenaming, dot_natural_key, rename_source_key
 from transformers.dynamic_module_utils import get_class_from_dynamic_module
 
+from halo.checkpoint.reading import CheckpointWeights, resolve_checkpoint_weights
 from halo.model_loading.dtype import resolve_load_dtype
 from halo.model_loading.model_preparation import find_generation_config
 from halo.models.attention.selection import resolve_build_attn_implementation
 from halo.models.introspection.param_roles import fp32_pin_matches
 
 logger = logging.getLogger(__name__)
+
+# The load kwargs a config build reproduces ``from_pretrained``'s meta shell under; any other may change the shell.
+_CONFIG_BUILD_KWARGS = frozenset({"attn_implementation", "revision"})
 
 # The transformers model-build step that refuses an attention implementation the class does not
 # support, on every load path; a ValueError raised under it is a config choice, not a lazy-load limit.
@@ -155,6 +161,80 @@ def _materialize_nonpersistent_buffers_from_config_twin(
     )
 
 
+def _find_config_build_weights(
+    model_name_or_path: str, model_class, config, trust_remote_code: bool, model_kwargs: dict
+) -> CheckpointWeights | None:
+    """The checkpoint's weights when a config build reproduces ``from_pretrained(device_map="meta")``'s shell: a local
+    directory holding every safetensors shard, a class transformers ships, no quantizer and no load kwarg outside
+    ``_CONFIG_BUILD_KWARGS``; else ``None``."""
+    if not (
+        os.path.isdir(model_name_or_path)
+        and not (trust_remote_code and getattr(config, "auto_map", None))
+        and model_class.__module__.startswith("transformers.")
+        and getattr(config, "quantization_config", None) is None
+        and set(model_kwargs) <= _CONFIG_BUILD_KWARGS
+    ):
+        return None
+    weights = resolve_checkpoint_weights(model_name_or_path)
+    if not weights.shard_files or weights.absent_shard_files():
+        return None
+    return weights
+
+
+def _replay_load_key_pass(model: PreTrainedModel, disk_keys: list[str]) -> tuple[list, set[str]]:
+    """What ``from_pretrained``'s per-key pass records, replayed on the checkpoint's key names alone: the conversions
+    its renaming used (its ``_weight_conversions``) and the model keys the checkpoint fills."""
+    conversions = get_model_conversion_mapping(model)
+    renamings = [entry for entry in conversions if isinstance(entry, WeightRenaming)]
+    converters = [entry for entry in conversions if isinstance(entry, WeightConverter)]
+    pattern_to_converter = {pattern: entry for entry in converters for pattern in entry.source_patterns}
+    state_dict = model.state_dict()
+    loaded: set[str] = set()
+    for key in sorted(disk_keys, key=dot_natural_key):
+        renamed, source_pattern = rename_source_key(key, renamings, converters, model.base_model_prefix, state_dict)
+        if renamed not in state_dict and key in state_dict:
+            renamed, source_pattern = rename_source_key(
+                key, [], [], base_model_prefix=model.base_model_prefix, meta_state_dict=state_dict
+            )
+        if renamed not in state_dict:
+            continue
+        loaded.add(renamed)
+        converter = pattern_to_converter.get(source_pattern)
+        if converter is not None and converter.target_patterns[0] in renamed:
+            # A split (fused qkv into q, k and v) fills every target, named as its convert names them.
+            first = converter.target_patterns[0]
+            loaded.update(
+                t for t in (renamed.replace(first, other, 1) for other in converter.target_patterns) if t in state_dict
+            )
+    return [entry for entry in conversions if entry.was_used()], loaded
+
+
+def _build_shell_like_from_pretrained(
+    model_name_or_path: str, model_class, config, dtype, trust_remote_code: bool, disk_keys: list[str], **model_kwargs
+) -> nn.Module:
+    """``from_pretrained(device_map="meta")``'s shell without its per-key load pass, which costs seconds on a MoE of
+    thousands of expert keys and contends across ranks: persistent buffers on meta for the load to fill, the load's
+    conversion record, its fresh trainable parameters, its tie, no kernels and eval mode."""
+    model = _instantiate_from_config_on_meta(model_class, config, dtype, trust_remote_code, **model_kwargs)
+    _restore_checkpoint_generation_config(model, model_name_or_path, model_kwargs.get("revision"))
+    for module in model.modules():
+        for name, buffer in module._buffers.items():
+            if buffer is not None and name not in module._non_persistent_buffers_set:
+                module._buffers[name] = buffer.to("meta")
+    model._weight_conversions, loaded = _replay_load_key_pass(model, disk_keys)
+    params = dict(model.named_parameters())
+    for name in loaded & params.keys():
+        # The load sets each checkpoint parameter anew, trainable when floating, whatever its __init__ declared.
+        module_name, _, attr = name.rpartition(".")
+        param = nn.Parameter(params[name].data, requires_grad=params[name].is_floating_point())
+        param._is_hf_initialized = True
+        setattr(model.get_submodule(module_name), attr, param)
+    model.tie_weights(missing_keys=set(model.state_dict()) - loaded, recompute_mapping=False)
+    model.set_use_kernels(False, None)
+    model.eval()
+    return model
+
+
 def instantiate_on_meta(
     model_name_or_path: str,
     model_class,
@@ -165,14 +245,24 @@ def instantiate_on_meta(
     config_only: bool = False,
     **model_kwargs,
 ) -> nn.Module:
-    """Instantiate on meta at the run's ``dtype``. ``from_pretrained(device_map="meta")`` first (weight tying, custom
-    init); a config-only build when that fails (GLM4's non-Parameter attrs) or under ``config_only``, for an index
-    naming shards this filesystem lacks (a per-node pipeline save)."""
+    """Instantiate on meta at the run's ``dtype``. ``from_pretrained(device_map="meta")``'s shell (weight tying, custom
+    init), built from the config with the load's record where that reproduces it; a config-only build when that fails
+    (GLM4's non-Parameter attrs) or under ``config_only``, for an index naming shards this filesystem lacks (a per-node
+    pipeline save)."""
     model_class = _resolve_remote_code_class(model_class, config, trust_remote_code, model_kwargs.get("revision"))
     dtype = resolve_load_dtype(dtype, config)
     if "attn_implementation" in model_kwargs:
         model_kwargs["attn_implementation"] = resolve_build_attn_implementation(
             config, model_kwargs["attn_implementation"]
+        )
+    weights = (
+        None
+        if config_only
+        else _find_config_build_weights(model_name_or_path, model_class, config, trust_remote_code, model_kwargs)
+    )
+    if weights is not None:
+        return _build_shell_like_from_pretrained(
+            model_name_or_path, model_class, config, dtype, trust_remote_code, list(weights.weight_map), **model_kwargs
         )
     if not config_only:
         try:

@@ -490,6 +490,13 @@ Buffers must be real: a config-less rotary derives `inv_freq` from constructor a
 meta build loses irrecoverably. The `from_pretrained(device_map="meta")` route strands the
 non-persistent ones on meta, so it builds a config-only twin and grafts them back.
 
+That route also runs transformers' whole per-key load pass on meta tensors, seconds on a MoE of thousands of expert
+keys, contended when every rank builds at once. A local safetensors checkpoint of a class transformers ships, with no
+quantizer and no load kwarg beyond `attn_implementation` and `revision`, skips it: the shell is built from the config
+and given what the pass leaves (persistent buffers on meta, the `_weight_conversions` its key renaming used, loaded
+parameters re-made trainable where floating, the tie, eval mode), replayed from the checkpoint's key names.
+`tests/cpu/model_loading/test_meta_shell_config_build.py` holds the two shells equal on every tiny family.
+
 An architecture that route cannot place is built from the config alone. A failure there raises
 rather than falling back, since `from_pretrained` inside a meta context still streams the whole
 checkpoint into host RAM.
