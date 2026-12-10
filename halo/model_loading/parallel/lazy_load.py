@@ -17,6 +17,7 @@ from halo.model_loading.lazy_safetensors.materialization import (
 from halo.model_loading.parallel.expert_fuser import ExpertFuser, FusionTask
 from halo.model_loading.parallel.fp32_masters import fp32_master_param_keys, verify_fp32_master_coverage
 from halo.model_loading.parallel.lazy_plan import LazyLoadPlan
+from halo.model_loading.parallel.replicated_reads import load_replicated_across_ranks
 from halo.runtime.consensus import DeferredRankFailure
 from halo.runtime.ranks import get_local_rank
 
@@ -35,9 +36,11 @@ def load_planned_weights(
     fuser: ExpertFuser | None = None,
     fusion_tasks: list[FusionTask] | None = None,
     dropped_keys: Sequence[str] = (),
+    share_replicated_reads: bool = False,
 ) -> bool:
     """COLLECTIVE (the closing fence): stream ``plans`` into ``base.model``; returns whether any expert tensor arrived
-    as this rank's slice. Every step defers a rank-local raise to the fence."""
+    as this rank's slice. Every step defers a rank-local raise to the fence. ``share_replicated_reads`` has each rank
+    read a share of the ``REPLICATE`` plans and broadcast it, which every rank of the default group must set alike."""
     model, dtype = base.model, base.dtype
     device = f"cuda:{get_local_rank()}" if torch.cuda.is_available() else "cpu"
     guard = DeferredRankFailure(what)
@@ -71,9 +74,22 @@ def load_planned_weights(
     if preserve_checkpoint_precision:
         guard.run(partial(verify_fp32_master_coverage, master_state, masters, planned, source=model_path))
     report(plans, fused_keys)
+    streamed = plans
+    if share_replicated_reads:
+        streamed = [plan for plan in plans if plan.action is not WeightAction.REPLICATE]
+        load_replicated_across_ranks(
+            model,
+            [plan for plan in plans if plan.action is WeightAction.REPLICATE],
+            model_path=model_path,
+            weight_map=base.weight_map,
+            device=device,
+            dtype=dtype,
+            keep_fp32=masters,
+            run=guard.run,
+        )
     stream_planned_weights(
         model,
-        plans,
+        streamed,
         planned,
         model_path=model_path,
         weight_map=base.weight_map,

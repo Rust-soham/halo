@@ -472,6 +472,10 @@ family's fp32 pins name it (GLM-5 Next's `e_score_correction_bias`), which then 
 loads it. Configured parameter masters are read and fused at FP32 instead
 ([Load precision](../models/README.md#load-precision)).
 
+On one node each rank reads a byte-balanced share of the replicated (non-expert) tensors and broadcasts them to its
+peers (`halo/model_loading/parallel/replicated_reads.py`); expert slices stay per-rank reads. Multi-node EP and pipeline
+parallelism read every replicated tensor on every rank.
+
 A per-expert checkpoint (a per-expert hub, or `unfuse_moe_experts.py` output) is read local-only and
 fused per rank. Under `text_only_model` every key of the multimodal checkpoint drops its
 `language_model.` segment, a per-expert one included, which is how the fuser finds the text-only

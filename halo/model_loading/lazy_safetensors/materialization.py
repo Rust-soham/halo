@@ -151,30 +151,45 @@ class SafetensorsWeightLoader:
         try:
             for shard_file in sorted({plan.shard_file for plan in live}):
                 self._handle(shard_file)
-            expert_sharded = 0
             for plan in live:
-                # Ops act on non-shard dims (asserted at planning), so the ranged reads stay valid.
-                tensor = materialize_weight_plan(plan, self._read)
-                sharded = plan.action == WeightAction.EXPERT_SHARD
-                verify_loaded_shape(
-                    model,
-                    plan.model_key,
-                    f"checkpoint key(s) {plan.disk_keys}",
-                    tensor,
-                    shard_dim=plan.shard_dim if sharded else None,
-                    shard_len=plan.shard_end - plan.shard_start if sharded else None,
-                )
-                if tensor.is_floating_point() and isinstance(_target_tensor(model, plan.model_key), nn.Parameter):
-                    reject_fp8_tensor(plan.model_key, tensor, dtype)
-                    if dtype is not None:
-                        tensor = tensor.to(torch.float32 if plan.model_key in keep_fp32 else dtype)
-                elif tensor.is_floating_point() and plan.model_key in pinned:
-                    tensor = tensor.to(torch.float32)
-                assign_tensor_to_model(model, plan.model_key, tensor)
-                expert_sharded += sharded
+                assign_tensor_to_model(model, plan.model_key, self.prepare(model, plan, dtype, keep_fp32, pinned))
+            expert_sharded = sum(plan.action == WeightAction.EXPERT_SHARD for plan in live)
             logger.info(f"Loaded {len(live)} parameters ({expert_sharded} expert-sharded) to device={self._device}")
         finally:
-            self._handles.clear()
+            self.close()
+
+    def prepare(
+        self,
+        model: nn.Module,
+        plan: WeightPlan,
+        dtype: torch.dtype | None,
+        keep_fp32: frozenset[str],
+        pinned: frozenset[str],
+    ) -> torch.Tensor:
+        """``plan``'s tensor as :meth:`load_into_model` assigns it: read with its ops applied, shape-checked, at the
+        dtype its target takes (``pinned`` is :func:`fp32_pinned_names` of ``model``)."""
+        # Ops act on non-shard dims (asserted at planning), so the ranged reads stay valid.
+        tensor = materialize_weight_plan(plan, self._read)
+        sharded = plan.action == WeightAction.EXPERT_SHARD
+        verify_loaded_shape(
+            model,
+            plan.model_key,
+            f"checkpoint key(s) {plan.disk_keys}",
+            tensor,
+            shard_dim=plan.shard_dim if sharded else None,
+            shard_len=plan.shard_end - plan.shard_start if sharded else None,
+        )
+        if tensor.is_floating_point() and isinstance(_target_tensor(model, plan.model_key), nn.Parameter):
+            reject_fp8_tensor(plan.model_key, tensor, dtype)
+            if dtype is not None:
+                tensor = tensor.to(torch.float32 if plan.model_key in keep_fp32 else dtype)
+        elif tensor.is_floating_point() and plan.model_key in pinned:
+            tensor = tensor.to(torch.float32)
+        return tensor
+
+    def close(self) -> None:
+        """Release the open shard handles; a later read reopens them."""
+        self._handles.clear()
 
     def _handle(self, shard_file: str):
         handle = self._handles.get(shard_file)
@@ -300,6 +315,28 @@ def init_checkpoint_absent_modules(
     return absent
 
 
+def _extent_bytes(
+    model: nn.Module,
+    key: str,
+    dim: int,
+    rows: int | None,
+    dtype: torch.dtype | None,
+    keep_fp32: frozenset[str],
+    pinned: frozenset[str],
+) -> int:
+    target = _target_tensor(model, key)
+    if not isinstance(target, torch.Tensor):
+        return 0
+    elements = target.numel() if rows is None else target.numel() // target.shape[dim] * rows
+    if target.is_floating_point() and isinstance(target, nn.Parameter) and dtype is not None:
+        itemsize = torch.float32.itemsize if key in keep_fp32 else dtype.itemsize
+    elif target.is_floating_point() and key in pinned:
+        itemsize = torch.float32.itemsize
+    else:
+        itemsize = target.element_size()
+    return elements * itemsize
+
+
 def planned_device_bytes(
     model: nn.Module,
     plans: list[WeightPlan],
@@ -323,20 +360,28 @@ def planned_device_bytes(
         if plan.action != WeightAction.IGNORE
     ]
     extents += [(key, 0, experts) for key, experts in fused]
-    total = 0
-    for key, dim, rows in extents:
-        target = _target_tensor(model, key)
-        if not isinstance(target, torch.Tensor):
-            continue
-        elements = target.numel() if rows is None else target.numel() // target.shape[dim] * rows
-        if target.is_floating_point() and isinstance(target, nn.Parameter) and dtype is not None:
-            itemsize = torch.float32.itemsize if key in keep_fp32 else dtype.itemsize
-        elif target.is_floating_point() and key in pinned:
-            itemsize = torch.float32.itemsize
-        else:
-            itemsize = target.element_size()
-        total += elements * itemsize
-    return total
+    return sum(_extent_bytes(model, key, dim, rows, dtype, keep_fp32, pinned) for key, dim, rows in extents)
+
+
+def planned_plan_bytes(
+    model: nn.Module, plans: list[WeightPlan], dtype: torch.dtype | None, keep_fp32: frozenset[str]
+) -> list[int]:
+    """Each plan's share of :func:`planned_device_bytes`, in order; 0 for an ``IGNORE`` plan."""
+    pinned = fp32_pinned_names(model, include_buffers=True)
+    return [
+        0
+        if plan.action == WeightAction.IGNORE
+        else _extent_bytes(
+            model,
+            plan.model_key,
+            plan.shard_dim,
+            plan.shard_end - plan.shard_start if plan.action == WeightAction.EXPERT_SHARD else None,
+            dtype,
+            keep_fp32,
+            pinned,
+        )
+        for plan in plans
+    ]
 
 
 def reject_oversized_load(

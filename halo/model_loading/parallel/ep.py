@@ -47,7 +47,7 @@ from halo.model_loading.parallel.whole_model import (
 from halo.models.moe.config_fields import require_expert_count
 from halo.runtime.filesystem import fs_aware_main_first
 from halo.runtime.load_coordination import joined_node_load, timed_global_load
-from halo.runtime.ranks import get_global_rank, is_global_main_process
+from halo.runtime.ranks import get_global_rank, get_num_nodes, is_global_main_process, is_multi_rank_run
 
 logger = logging.getLogger(__name__)
 
@@ -166,6 +166,7 @@ def load_ep_model_lazy(
             if base.expert_layout == ExpertKeyLayout.PER_EXPERT
             else None
         ),
+        share_replicated_reads=is_multi_rank_run() and get_num_nodes() == 1,
     )
 
     logger.info(f"[Rank {rank}] Applying EP patching...")
