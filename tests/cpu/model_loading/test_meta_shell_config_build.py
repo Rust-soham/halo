@@ -17,6 +17,7 @@ from tests.common.tiny_models import (
     TINY_DENSE_FAMILY,
     TINY_GEMMA_FAMILY,
     TINY_MOE_FAMILIES,
+    TINY_MOE_VLM_FAMILIES,
     TINY_NEMOTRON_H_NO_LATENT_FAMILY,
     TINY_UNWRAPPED_MOE_FAMILY,
     TinyFamily,
@@ -26,6 +27,7 @@ from tests.common.tiny_models import (
 
 FAMILIES: dict[str, TinyFamily] = {
     **{name: family for name, family in TINY_MOE_FAMILIES.items() if not family.trust_remote_code},
+    **{f"vlm_{name}": family for name, family in TINY_MOE_VLM_FAMILIES.items() if not family.trust_remote_code},
     "dense": TINY_DENSE_FAMILY,
     "gemma_tied": TINY_GEMMA_FAMILY,
     "mixtral_unwrapped": TINY_UNWRAPPED_MOE_FAMILY,
