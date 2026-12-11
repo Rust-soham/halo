@@ -12,6 +12,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Best-use tracks: modal
 - Team lead: @Rust-soham
 - Branch of the public fork that holds the final code: opt-mistral
+- Writeup: https://huggingface.co/spaces/Rustxsd/halo-ep-weight-loading
 
 ## What changed and why
 
