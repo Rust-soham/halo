@@ -1,0 +1,17 @@
+[ep_load] base round 0: 11.07s
+[ep_load] head round 0: 7.88s
+[ep_load] head round 1: 7.80s
+[ep_load] base round 1: 11.59s
+[ep_load] base round 2: 11.03s
+[ep_load] head round 2: 8.62s
+result:
+  metric: "model load time (global_load_duration_sec)"
+  unit: "s"
+  baseline: 11.07
+  value: 7.88
+  repeats: 3
+  seed: 42
+  conditions: "mistralai/Mistral-Small-4-119B-2603@a11f36bebf709121056b1dbcc943d1c6afbe494d, ep_size=8, 8x NVIDIA H200, bf16, warm page cache"
+  points:
+    - {label: "Mistral-Small-4-119B-2603 ep8", baseline: 11.07, value: 7.88}
+EP_LOAD_RESULT {"median_base_s":11.067,"median_head_s":7.875,"ratio_head_over_base":0.7115749525616698,"hash_identical":true}

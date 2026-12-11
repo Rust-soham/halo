@@ -1,55 +1,55 @@
 {
  "base_commit": "70cd62be9e925056afac9b8fa005bb72573079f8",
  "head_commit": "69961446517fa28e2c532d5944ae140091c34bc7",
- "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
- "revision": "a9904d24bcc1d289a1950fa9d2b978c47cf903b9",
- "model_path": "/tmp/nemotron-lightning",
+ "model": "mistralai/Mistral-Small-4-119B-2603",
+ "revision": "a11f36bebf709121056b1dbcc943d1c6afbe494d",
+ "model_path": "/tmp/mistral-small-4-bf16",
  "nproc": 8,
  "gpu_name": "NVIDIA H200",
  "launches": [
   {
    "side": "base",
    "round": 0,
-   "global_load_s": 9.308
+   "global_load_s": 11.067
   },
   {
    "side": "head",
    "round": 0,
-   "global_load_s": 3.349
+   "global_load_s": 7.875
   },
   {
    "side": "head",
    "round": 1,
-   "global_load_s": 3.722
+   "global_load_s": 7.796
   },
   {
    "side": "base",
    "round": 1,
-   "global_load_s": 8.809
+   "global_load_s": 11.591
   },
   {
    "side": "base",
    "round": 2,
-   "global_load_s": 8.888
+   "global_load_s": 11.029
   },
   {
    "side": "head",
    "round": 2,
-   "global_load_s": 3.468
+   "global_load_s": 8.625
   }
  ],
- "median_base_s": 8.888,
- "median_head_s": 3.468,
- "ratio_head_over_base": 0.39018901890189017,
+ "median_base_s": 11.067,
+ "median_head_s": 7.875,
+ "ratio_head_over_base": 0.7115749525616698,
  "hash_identical": true,
  "tensors_per_rank": [
-  401,
-  401,
-  401,
-  401,
-  401,
-  401,
-  401,
-  401
+  767,
+  767,
+  767,
+  767,
+  767,
+  767,
+  767,
+  767
  ]
 }
