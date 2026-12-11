@@ -1,118 +1,118 @@
 parameter of layer 'mtp.layers.1.' (multi-token-prediction tail).
-12/10/2026 21:46:39 - INFO - halo.model_loading.parallel.expert_fuser - EP lazy load: skipping 16 expert tensors under 'mtp.layers.1.mixer.experts.' — the model instantiates no parameter of layer 'mtp.layers.1.' (multi-token-prediction tail).
-12/10/2026 21:46:39 - INFO - halo.model_loading.parallel.expert_fuser - EP lazy load: skipping 16 expert tensors under 'mtp.layers.1.mixer.experts.' — the model instantiates no parameter of layer 'mtp.layers.1.' (multi-token-prediction tail).
-12/10/2026 21:46:40 - INFO - halo.model_loading.parallel.ep - [Rank 3] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:40 - INFO - halo.model_loading.parallel.ep - [Rank 3] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 2] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 2] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 4] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 4] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 6] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 6] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 0] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 0] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 5] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 5] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 7] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 7] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 1] Fused 46 expert parameters from individual keys
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.ep - [Rank 1] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 3] Replicated weights: read 56 of 355 plans (0.46 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:3
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 7] Replicated weights: read 19 of 355 plans (0.47 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 6] Replicated weights: read 86 of 355 plans (0.46 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:7
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 5] Replicated weights: read 76 of 355 plans (0.46 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:6
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 4] Replicated weights: read 64 of 355 plans (0.46 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 0] Replicated weights: read 1 of 355 plans (0.66 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:5
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 2] Replicated weights: read 52 of 355 plans (0.46 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:4
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:0
-12/10/2026 21:46:41 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 1] Replicated weights: read 1 of 355 plans (0.66 GiB), received the rest by broadcast
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:2
-12/10/2026 21:46:41 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:1
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 0] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 5] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 4] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 2] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 6] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 7] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 3] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.1.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 1] Applying EP patching...
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.3.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.6.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.8.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.10.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.13.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.15.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.17.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.20.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.22.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.24.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.27.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.29.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.31.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.34.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.36.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.38.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.40.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.43.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.45.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 5] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 3] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.47.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 7] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.49.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.51.mixer (NemotronHMoE) -> EPNemotronHMoELayer
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
-12/10/2026 21:46:42 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 2] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 4] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 1] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 6] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.ep - [Rank 0] EP lazy loading complete
-12/10/2026 21:46:42 - INFO - halo.runtime.load_coordination - [EP] model load timing: method=lazy_safetensors global_load_duration_sec=3.349 (world_size=8 wall span min_start→max_end across ranks)
-12/10/2026 21:46:42 - INFO - halo.model_loading.parallel.loader - Model loaded with EP (ep_size=8, node-local)
+12/11/2026 17:30:22 - INFO - halo.model_loading.parallel.expert_fuser - EP lazy load: skipping 16 expert tensors under 'mtp.layers.1.mixer.experts.' — the model instantiates no parameter of layer 'mtp.layers.1.' (multi-token-prediction tail).
+12/11/2026 17:30:22 - INFO - halo.model_loading.parallel.expert_fuser - EP lazy load: skipping 16 expert tensors under 'mtp.layers.1.mixer.experts.' — the model instantiates no parameter of layer 'mtp.layers.1.' (multi-token-prediction tail).
+12/11/2026 17:30:23 - INFO - halo.model_loading.parallel.ep - [Rank 5] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:23 - INFO - halo.model_loading.parallel.ep - [Rank 5] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:23 - INFO - halo.model_loading.parallel.ep - [Rank 6] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:23 - INFO - halo.model_loading.parallel.ep - [Rank 6] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:23 - INFO - halo.model_loading.parallel.ep - [Rank 4] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:23 - INFO - halo.model_loading.parallel.ep - [Rank 4] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 2] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 2] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 3] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 3] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 0] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 0] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 7] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 7] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 1] Fused 46 expert parameters from individual keys
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 1] Loading: 0 expert-sharded, 355 replicated, 0 ignored, 46 fused
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 2] Replicated weights: read 52 of 355 plans (0.46 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 7] Replicated weights: read 19 of 355 plans (0.47 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:2
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 5] Replicated weights: read 76 of 355 plans (0.46 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 3] Replicated weights: read 56 of 355 plans (0.46 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 0] Replicated weights: read 1 of 355 plans (0.66 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:7
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 6] Replicated weights: read 86 of 355 plans (0.46 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 4] Replicated weights: read 64 of 355 plans (0.46 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:5
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:3
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:0
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:6
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:4
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.replicated_reads - [Rank 1] Replicated weights: read 1 of 355 plans (0.66 GiB), received the rest by broadcast
+12/11/2026 17:30:24 - INFO - halo.model_loading.lazy_safetensors.materialization - Loaded 0 parameters (0 expert-sharded) to device=cuda:1
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 3] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 5] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 6] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 4] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 1] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 2] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 7] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 0] Applying EP patching...
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=8)
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.1.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.3.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.6.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.8.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.10.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.13.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.15.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.17.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.20.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.22.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 7] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.24.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.27.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 2] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 4] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.29.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.31.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.34.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 3] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 5] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.36.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.38.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.40.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.43.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.45.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.47.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.49.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.51.mixer (NemotronHMoE) -> EPNemotronHMoELayer
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPNemotronHMoELayer: 16/128 experts per EP rank, wire_width=2688, top_k=6, shared_experts=yes, n_group=1, topk_group=1, norm_topk_prob=True, routed_scaling_factor=2.5, grouped_mm=True, glu_combine=none (gateless), fp32_router=False, fp32_experts=False
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 0] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.distributed.expert_parallel.parallelize - Patched 23 MoE layers for EP with DeepEP
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 6] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.ep - [Rank 1] EP lazy loading complete
+12/11/2026 17:30:24 - INFO - halo.runtime.load_coordination - [EP] model load timing: method=lazy_safetensors global_load_duration_sec=2.826 (world_size=8 wall span min_start→max_end across ranks)
+12/11/2026 17:30:24 - INFO - halo.model_loading.parallel.loader - Model loaded with EP (ep_size=8, node-local)
 EP_LOAD_GPU NVIDIA H200
 /usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
   return func(*args, **kwargs)

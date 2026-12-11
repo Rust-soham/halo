@@ -31,17 +31,19 @@ track: "opt-nemotron"
 partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "EP lazy load builds its meta shell without a per-key load pass and reads replicated weights once per node"
+title: "EP lazy load builds its meta shell without a per-key load pass, reads replicated weights once per node and skips a full GC pass"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: >-
-  Three changes to Halo's expert-parallel lazy loader (halo/model_loading/), none specific to one model family.
+  Four changes to Halo's expert-parallel lazy loader (halo/model_loading/), none specific to one model family.
   (1) The meta shell is built on every rank at once when the build only reads files, instead of rank 0 first.
   (2) The meta shell is built from the config, replaying the record from_pretrained(device_map="meta") leaves
   (conversions, fresh parameters, ties, buffers on meta) without its per-key load pass over thousands of expert
   keys; an equivalence test checks the shell against from_pretrained's on 40 tiny families. (3) On one node each
   rank reads a byte-balanced share of the replicated (non-expert) tensors and broadcasts it, so the node reads them
-  once instead of once per rank. The loaded weights are byte-identical to the base's on every rank.
+  once instead of once per rank. (4) After the stream, the garbage collector runs on the young generations only:
+  the full pass walked every object the process holds (about 0.4 s per rank on Nemotron) and released no GPU
+  memory. The loaded weights are byte-identical to the base's on every rank, and peak GPU memory is unchanged.
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -77,8 +79,8 @@ run:
 result:
   metric: "model load time (global_load_duration_sec, EP lazy load)"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "s"
-  baseline: 8.888    # headline number WITHOUT your change (base commit, or the base model)
-  value: 3.468       # the same WITH it
+  baseline: 8.79    # headline number WITHOUT your change (base commit, or the base model)
+  value: 2.826       # the same WITH it
   repeats: 3     # how many times you measured each side. At least 3.
   seed: 42
   conditions: "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16@a9904d24, ep_size=8 on 8x H200, bf16, checkpoint on local disk, warm page cache (one warm-up load first), base and head launches interleaved, medians of 3; loaded weights sha256-identical on all 8 ranks (401 tensors each)"    # anything else that fixes the measurement: batch size, context length, sampling settings
@@ -86,7 +88,7 @@ result:
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{label: "Nemotron 3.5 Lightning, ep8, 8x H200", baseline: 8.888, value: 3.468}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{label: "Nemotron 3.5 Lightning, ep8, 8x H200", baseline: 8.79, value: 2.826}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

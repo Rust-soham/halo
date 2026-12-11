@@ -16,20 +16,22 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Three changes to the expert-parallel lazy loader in `halo/model_loading/`, none tied to one model family.
+Four changes to the expert-parallel lazy loader in `halo/model_loading/`, none tied to one model family.
 First, every rank builds its meta shell at once when the build only reads files, instead of waiting for rank 0.
 Second, the meta shell is built from the config, replaying the record `from_pretrained(device_map="meta")` leaves
 (weight conversions, fresh parameters, ties, buffers on meta) without its per-key load pass, which on Nemotron walks
 thousands of expert keys on every rank; a CPU test checks the shell against `from_pretrained`'s on 40 tiny families.
 Third, on one node each rank reads a byte-balanced share of the replicated (non-expert) tensors and broadcasts it,
-so the node reads them once instead of once per rank. The loaded weights are byte-identical to the base's.
+so the node reads them once instead of once per rank. Fourth, after the stream the garbage collector runs on the
+young generations only: the full pass walked every object the process holds, about 0.4 s per rank on Nemotron, and
+released no GPU memory. The loaded weights are byte-identical to the base's, and peak GPU memory is unchanged.
 
 ## Result
 
 Model load time (Halo's `global_load_duration_sec`), Nemotron 3.5 Lightning at `a9904d24`, ep_size=8 on 8x H200,
 bf16, checkpoint on local disk with a warm page cache, base and head launches interleaved, median of 3 each:
 
-- Nemotron 3.5 Lightning, ep8, 8x H200: 8.888 s on the base, 3.468 s with the change.
+- Nemotron 3.5 Lightning, ep8, 8x H200: 8.79 s on the base, 2.826 s with the change.
 
 Every parameter and buffer hashes the same on all 8 ranks (401 tensors each) on both sides.
 
