@@ -430,6 +430,8 @@ def stream_planned_weights(
     run(partial(init_checkpoint_absent_modules, model, planned, device, label, dtype=dtype))
     loader = SafetensorsWeightLoader(model_path, weight_map, device=device)
     run(partial(loader.load_into_model, model, plans, dtype=dtype, keep_fp32=keep_fp32))
-    gc.collect()
+    # The young generations only: the load's own cyclic garbage is young, and a full pass walks every object the
+    # process holds: about 0.4 s per rank on a 30B MoE, where it released no GPU memory.
+    gc.collect(1)
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
