@@ -1,0 +1,87 @@
+{
+ "model": "mistral",
+ "head": "c8943a222037cacdf70fa9d50ac398d3e7b56466",
+ "command": "torchrun --standalone --nproc_per_node=8 --no-python python3 -c \"import logging,os,torch,torch.distributed as dist,halo;from halo.distributed.parallelism_config import ParallelismConfig;from halo.model_loading.parallel.loader import load_distributed_model;logging.basicConfig(level=logging.INFO,format='%(message)s');logging.getLogger('halo').setLevel(logging.INFO);print('halo imported from',halo.__file__,flush=True);path=os.path.abspath(os.environ['REF_MISTRAL4_BF16']);torch.cuda.set_device(int(os.environ['LOCAL_RANK']));dist.init_process_group('nccl');torch.manual_seed(42);load_distributed_model(path,ParallelismConfig(ep_size=8),dtype=torch.bfloat16,trust_remote_code=False);dist.destroy_process_group()\"",
+ "launches": [
+  {
+   "i": 0,
+   "side": "base",
+   "warmup": true,
+   "rc": 0,
+   "wall_s": 71.6,
+   "global_load_s": 10.22,
+   "imported": [
+    "/src/base/halo/__init__.py",
+    "halo"
+   ]
+  },
+  {
+   "i": 1,
+   "side": "head",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 52.6,
+   "global_load_s": 8.76,
+   "imported": [
+    "/src/mistral/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 2,
+   "side": "base",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 56.4,
+   "global_load_s": 11.206,
+   "imported": [
+    "/src/base/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 3,
+   "side": "base",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 57.5,
+   "global_load_s": 11.907,
+   "imported": [
+    "/src/base/halo/__init__.py",
+    "/src/base/halo/__init__.pyhalo"
+   ]
+  },
+  {
+   "i": 4,
+   "side": "head",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 54.9,
+   "global_load_s": 9.809,
+   "imported": [
+    "/src/mistral/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 5,
+   "side": "head",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 54.6,
+   "global_load_s": 9.907,
+   "imported": [
+    "/src/mistral/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 6,
+   "side": "base",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 56.7,
+   "global_load_s": 11.818,
+   "imported": [
+    "/src/base/halo/__init__.py"
+   ]
+  }
+ ],
+ "copy_s": 199.75246477127075
+}

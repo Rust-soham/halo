@@ -27,22 +27,26 @@ so the node reads them once instead of once per rank. The loaded weights are byt
 ## Result
 
 Model load time (Halo's `global_load_duration_sec`), Mistral Small 4 119B at `a11f36be` dequantized to bf16 with
-Halo's `convert_mistral4_bf16.py`, ep_size=8 on 8x H200, checkpoint on local disk with a warm page cache, base and
-head launches interleaved, median of 3 each:
+Halo's `convert_mistral4_bf16.py`, ep_size=8 on 8x H200, `run.command` from clean trees of the base commit and of
+this branch in the public Halo 1.3.0 image, warm page cache after one warm-up launch, one load per launch, base
+and head launches interleaved, median of 3 each:
 
-- Mistral Small 4 119B (bf16), ep8, 8x H200: 11.067 s on the base, 7.875 s with the change.
+- Mistral Small 4 119B (bf16), ep8, 8x H200: 11.818 s on the base, 9.809 s with the change.
 
-Every parameter and buffer hashes the same on all 8 ranks (767 tensors each) on both sides.
+Weight identity: `scripts/benchmarks/ep_load/compare.py`, an A/B harness in this branch, runs the same load with a
+barrier before it and hashes every parameter and buffer on all 8 ranks (767 tensors each): identical on both
+sides, at 11.067 s on the base and 7.875 s with the change.
 
 ## How to reproduce
 
 ```bash
-python scripts/benchmarks/ep_load/compare.py --base 70cd62be9e925056afac9b8fa005bb72573079f8 --model mistralai/Mistral-Small-4-119B-2603 --revision a11f36bebf709121056b1dbcc943d1c6afbe494d --model_path "$REF_MISTRAL4_BF16" --nproc 8 --repeats 3
+torchrun --standalone --nproc_per_node=8 --no-python python3 -c "import logging,os,torch,torch.distributed as dist,halo;from halo.distributed.parallelism_config import ParallelismConfig;from halo.model_loading.parallel.loader import load_distributed_model;logging.basicConfig(level=logging.INFO,format='%(message)s');logging.getLogger('halo').setLevel(logging.INFO);print('halo imported from',halo.__file__,flush=True);path=os.path.abspath(os.environ['REF_MISTRAL4_BF16']);torch.cuda.set_device(int(os.environ['LOCAL_RANK']));dist.init_process_group('nccl');torch.manual_seed(42);load_distributed_model(path,ParallelismConfig(ep_size=8),dtype=torch.bfloat16,trust_remote_code=False);dist.destroy_process_group()"
 ```
 
-8 GPUs, measured on H200, about 10 minutes for the launches. `REF_MISTRAL4_BF16` names the bf16 conversion of the
-FP8 release, made once as the reference kit's setup shows (`scripts/before_training/convert_mistral4_bf16.py`). The script builds both
-trees from git, runs a warm-up and interleaved loads, prints a `result:` block and fails if the weights differ.
+8 GPUs, measured on H200, about 1 minute per launch. The same command runs on the base commit. It reads the bf16 conversion of the FP8 release from the directory `REF_MISTRAL4_BF16` names, made once as the
+reference kit's setup shows (`scripts/before_training/convert_mistral4_bf16.py`).
+Each launch loads the model once through Halo's `load_distributed_model` and prints Halo's
+`model load timing ... global_load_duration_sec` line.
 
 ## What it builds on
 
