@@ -29,20 +29,24 @@ released no GPU memory. The loaded weights are byte-identical to the base's, and
 ## Result
 
 Model load time (Halo's `global_load_duration_sec`), Nemotron 3.5 Lightning at `a9904d24`, ep_size=8 on 8x H200,
-bf16, checkpoint on local disk with a warm page cache, base and head launches interleaved, median of 3 each:
+bf16, `run.command` from clean trees of the base commit and of this branch in the public Halo 1.3.0 image, warm
+page cache after one warm-up launch, one load per launch, base and head launches interleaved, median of 3 each:
 
-- Nemotron 3.5 Lightning, ep8, 8x H200: 8.79 s on the base, 2.826 s with the change.
+- Nemotron 3.5 Lightning, ep8, 8x H200: 10.792 s on the base, 3.759 s with the change.
 
-Every parameter and buffer hashes the same on all 8 ranks (401 tensors each) on both sides.
+Weight identity: `scripts/benchmarks/ep_load/compare.py`, an A/B harness in this branch, runs the same load with a
+barrier before it and hashes every parameter and buffer on all 8 ranks (401 tensors each): identical on both
+sides, at 8.79 s on the base and 2.826 s with the change.
 
 ## How to reproduce
 
 ```bash
-python scripts/benchmarks/ep_load/compare.py --base 70cd62be9e925056afac9b8fa005bb72573079f8 --model nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 --revision a9904d24bcc1d289a1950fa9d2b978c47cf903b9 --nproc 8 --repeats 3
+torchrun --standalone --nproc_per_node=8 --no-python python3 -c "import logging,os,torch,torch.distributed as dist,halo;from halo.distributed.parallelism_config import ParallelismConfig;from halo.model_loading.parallel.loader import load_distributed_model;logging.basicConfig(level=logging.INFO,format='%(message)s');logging.getLogger('halo').setLevel(logging.INFO);print('halo imported from',halo.__file__,flush=True);from huggingface_hub import snapshot_download;path=snapshot_download('nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16',revision='a9904d24bcc1d289a1950fa9d2b978c47cf903b9');torch.cuda.set_device(int(os.environ['LOCAL_RANK']));dist.init_process_group('nccl');torch.manual_seed(42);load_distributed_model(path,ParallelismConfig(ep_size=8),dtype=torch.bfloat16,trust_remote_code=False);dist.destroy_process_group()"
 ```
 
-8 GPUs, measured on H200, about 9 minutes for the launches after the checkpoint download. The script builds both
-trees from git, runs a warm-up and interleaved loads, prints a `result:` block and fails if the weights differ.
+8 GPUs, measured on H200, about 1 minute per launch. The same command runs on the base commit. It downloads the public checkpoint (about 63 GB) on its first launch.
+Each launch loads the model once through Halo's `load_distributed_model` and prints Halo's
+`model load timing ... global_load_duration_sec` line.
 
 ## What it builds on
 

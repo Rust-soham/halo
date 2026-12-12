@@ -1,0 +1,87 @@
+{
+ "model": "nemotron",
+ "head": "b06d588433ab54d6a22fdc33533ae3e8de0f44f0",
+ "command": "torchrun --standalone --nproc_per_node=8 --no-python python3 -c \"import logging,os,torch,torch.distributed as dist,halo;from halo.distributed.parallelism_config import ParallelismConfig;from halo.model_loading.parallel.loader import load_distributed_model;logging.basicConfig(level=logging.INFO,format='%(message)s');logging.getLogger('halo').setLevel(logging.INFO);print('halo imported from',halo.__file__,flush=True);from huggingface_hub import snapshot_download;path=snapshot_download('nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16',revision='a9904d24bcc1d289a1950fa9d2b978c47cf903b9');torch.cuda.set_device(int(os.environ['LOCAL_RANK']));dist.init_process_group('nccl');torch.manual_seed(42);load_distributed_model(path,ParallelismConfig(ep_size=8),dtype=torch.bfloat16,trust_remote_code=False);dist.destroy_process_group()\"",
+ "launches": [
+  {
+   "i": 0,
+   "side": "base",
+   "warmup": true,
+   "rc": 0,
+   "wall_s": 182.9,
+   "global_load_s": 13.503,
+   "imported": [
+    "/src/base/halo/__init__.py",
+    "halo"
+   ]
+  },
+  {
+   "i": 1,
+   "side": "head",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 49.3,
+   "global_load_s": 3.129,
+   "imported": [
+    "/src/nemotron/halo/__init__.py",
+    "/src/nemotron/halo/__init__.pyhalo"
+   ]
+  },
+  {
+   "i": 2,
+   "side": "base",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 58.5,
+   "global_load_s": 10.943,
+   "imported": [
+    "/src/base/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 3,
+   "side": "base",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 56.4,
+   "global_load_s": 10.54,
+   "imported": [
+    "/src/base/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 4,
+   "side": "head",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 51.9,
+   "global_load_s": 4.626,
+   "imported": [
+    "/src/nemotron/halo/__init__.py",
+    "/src/nemotron/halo/__init__.py/src/nemotron/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 5,
+   "side": "head",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 48.9,
+   "global_load_s": 3.759,
+   "imported": [
+    "/src/nemotron/halo/__init__.py"
+   ]
+  },
+  {
+   "i": 6,
+   "side": "base",
+   "warmup": false,
+   "rc": 0,
+   "wall_s": 54.7,
+   "global_load_s": 10.792,
+   "imported": [
+    "/src/base/halo/__init__.py"
+   ]
+  }
+ ]
+}
