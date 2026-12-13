@@ -104,7 +104,7 @@ optimization:
   dataset: "none"
   subset: ""
   dataset_reason: "Weight loading reads only the model checkpoint; no training data is involved."
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
+  post: "https://x.com/sohamstwt/status/2132181257748464067"  # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
 # ------------------------------------------------------------------------------------------------------------
