@@ -34,8 +34,8 @@ page cache after one warm-up launch, one load per launch, base and head launches
 
 - Nemotron 3.5 Lightning, ep8, 8x H200: 10.792 s on the base, 3.759 s with the change.
 
-Weight identity: `scripts/benchmarks/ep_load/compare.py`, an A/B harness in this branch, runs the same load with a
-barrier before it and hashes every parameter and buffer on all 8 ranks (401 tensors each): identical on both
+Weight identity: `scripts/benchmarks/ep_load/compare.py`, an A/B harness in this branch, runs the same load and
+hashes every parameter and buffer on all 8 ranks (401 tensors each): identical on both
 sides, at 8.79 s on the base and 2.826 s with the change.
 
 ## How to reproduce
