@@ -40,10 +40,10 @@ sides, at 11.067 s on the base and 7.875 s with the change.
 ## How to reproduce
 
 ```bash
-torchrun --standalone --nproc_per_node=8 --no-python python3 -c "import logging,os,torch,torch.distributed as dist,halo;from halo.distributed.parallelism_config import ParallelismConfig;from halo.model_loading.parallel.loader import load_distributed_model;logging.basicConfig(level=logging.INFO,format='%(message)s');logging.getLogger('halo').setLevel(logging.INFO);print('halo imported from',halo.__file__,flush=True);path=os.path.abspath(os.environ['REF_MISTRAL4_BF16']);torch.cuda.set_device(int(os.environ['LOCAL_RANK']));dist.init_process_group('nccl');torch.manual_seed(42);load_distributed_model(path,ParallelismConfig(ep_size=8),dtype=torch.bfloat16,trust_remote_code=False);dist.destroy_process_group()"
+torchrun --standalone --nproc_per_node=8 --no-python python3 -c "import logging,os,sys,torch,torch.distributed as dist,halo;from halo.distributed.parallelism_config import ParallelismConfig;from halo.model_loading.parallel.loader import load_distributed_model;logging.basicConfig(level=logging.INFO,format='%(message)s');logging.getLogger('halo').setLevel(logging.INFO);print('halo imported from',halo.__file__,flush=True);path=os.path.abspath(os.environ.get('REF_MISTRAL4_BF16') or os.path.join(os.environ.get('HALO_DATA_ROOT',''),'reference/models/Mistral-Small-4-119B-BF16'));os.path.isdir(path) or sys.exit('No bf16 Mistral Small 4 at '+path+': convert it with scripts/before_training/convert_mistral4_bf16.py and set REF_MISTRAL4_BF16 to its directory');torch.cuda.set_device(int(os.environ['LOCAL_RANK']));dist.init_process_group('nccl');torch.manual_seed(42);load_distributed_model(path,ParallelismConfig(ep_size=8),dtype=torch.bfloat16,trust_remote_code=False);dist.destroy_process_group()"
 ```
 
-8 GPUs, measured on H200, about 1 minute per launch. The same command runs on the base commit. It reads the bf16 conversion of the FP8 release from the directory `REF_MISTRAL4_BF16` names, made once as the
+8 GPUs, measured on H200, about 1 minute per launch. The same command runs on the base commit. It reads the bf16 conversion of the FP8 release from the directory `REF_MISTRAL4_BF16` names, or, if that is unset, from `$HALO_DATA_ROOT/reference/models/Mistral-Small-4-119B-BF16`, made once as the
 reference kit's setup shows (`scripts/before_training/convert_mistral4_bf16.py`).
 Each launch loads the model once through Halo's `load_distributed_model` and prints Halo's
 `model load timing ... global_load_duration_sec` line.
