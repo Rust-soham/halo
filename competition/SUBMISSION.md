@@ -33,8 +33,8 @@ and head launches interleaved, median of 3 each:
 
 - Mistral Small 4 119B (bf16), ep8, 8x H200: 11.818 s on the base, 9.809 s with the change.
 
-Weight identity: `scripts/benchmarks/ep_load/compare.py`, an A/B harness in this branch, runs the same load with a
-barrier before it and hashes every parameter and buffer on all 8 ranks (767 tensors each): identical on both
+Weight identity: `scripts/benchmarks/ep_load/compare.py`, an A/B harness in this branch, runs the same load and
+hashes every parameter and buffer on all 8 ranks (767 tensors each): identical on both
 sides, at 11.067 s on the base and 7.875 s with the change.
 
 ## How to reproduce
